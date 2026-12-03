@@ -6,18 +6,16 @@ Reusable MEG/EEG analysis and plotting pipeline accompanying:
 
 This repository provides a focused, general-purpose workflow to run time-resolved **CD-PSIICOS** source-space connectivity on arbitrary MNE-Python epoched MEG/EEG datasets and reproduce the two core analytical visualisations from the paper:
 
-1. **Network summary (Figure 1):** distal network glass brains, local counterparts on the same cortical nodes, and baseline-normalised time courses of distal coupling, local coupling, and node source power.
-2. **Rank-sweep leakage separation (Figure 2):** distal and local coupling across CD-PSIICOS projection ranks (`r = 1 .. 1000`), separation of local counterparts into **leakage-resistant** (positive rank slope) vs **leakage-driven** (negative rank slope) subpopulations, subject-level paired sign-flip statistics, local subpopulation glass brains, and subpopulation time courses.
+1. **Network summary (Figure 1):** distal network brain maps, local counterparts on the same cortical nodes, and baseline-normalised time courses of distal coupling, local coupling, and node source power.
+2. **Rank-sweep leakage separation (Figure 2):** distal and local coupling across CD-PSIICOS projection ranks (`r = 1 .. 1000`), separation of local counterparts into **leakage-resistant** (positive rank slope) vs **leakage-driven** (negative rank slope) subpopulations, subject-level paired sign-flip statistics, local subpopulation brain maps, and subpopulation time courses.
 
-All core CD-PSIICOS routines (`fwd.py`, `conn.py`, `inv.py`, `psiicos.py`) are imported directly from the existing [`dkleeva/CD-PSIICOS`](https://github.com/dkleeva/CD-PSIICOS) toolbox rather than duplicated here.
+All core CD-PSIICOS routines (`fwd.py`, `conn.py`, `inv.py`, `psiicos.py`) are imported directly from the existing [`dkleeva/CD-PSIICOS`](https://github.com/dkleeva/CD-PSIICOS) toolbox.
 
 ---
 
-## Why ICA is bypassed by default
+## Network Selection
 
-In the published NeuroImage (2026) revision, group temporal ICA was used on the 18 CenterOut MEG recordings to handle cross-subject latency heterogeneity and isolate recording-specific transients. Applying group temporal ICA to an arbitrary external dataset requires dataset-specific model-order selection and split-half reproducibility checks, and is undefined for single-subject or small-N datasets.
-
-To work reliably on any external MEG/EEG dataset (from 1 recording to multi-subject, multi-session cohorts), this pipeline selects the top-`N` distal pairs directly from the subject-balanced grand-average coupling (in prestimulus SD units) inside a user-specified analysis window `--window T0 T1` (or automatically detected post-stimulus peak via `--auto-window`), or accepts an explicit list of custom pair indices (`custom_top_pairs`).
+In the paper, group temporal ICA was applied to the CenterOut MEG cohort to separate overlapping latencies and recording-specific transients across participants. Here we provide a more direct pipeline suited for arbitrary external datasets (from a single recording to multi-subject cohorts): the top-`N` distal pairs are selected directly from the subject-averaged coupling (in prestimulus SD units) inside a chosen time window `--window T0 T1` (or an automatically detected post-stimulus peak via `--auto-window`), or passed explicitly via `custom_top_pairs`.
 
 ---
 
@@ -57,7 +55,7 @@ python scripts/run_demo.py --out-dir outputs/demo
 
 This saves:
 - `outputs/demo/fig1_network_summary.png` — distal network, local counterparts, and time courses
-- `outputs/demo/fig2_rank_sweep.png` — rank-sweep strips, pair rank curves, paired slope test, subpopulation glass brains, and time courses
+- `outputs/demo/fig2_rank_sweep.png` — rank-sweep strips, pair rank curves, paired slope test, subpopulation brain maps, and time courses
 - `outputs/demo/demo_results.npz` — all intermediate arrays
 - `outputs/demo/demo_summary.json` — quantitative metrics and permutation test statistics
 
@@ -138,7 +136,7 @@ desync-connect/
 ├── src/desync_connect/
 │   ├── cd_psiicos_bridge.py    # Imports fwd, conn, inv, psiicos from dkleeva/CD-PSIICOS
 │   ├── forward_utils.py        # Template fsaverage forward, MNI coordinates, epoch preprocessing
-│   ├── pipeline.py             # ICA-free CD-PSIICOS pipeline, rank sweep, permutation statistics
+│   ├── pipeline.py             # CD-PSIICOS connectivity pipeline, rank sweep, permutation statistics
 │   ├── plotting.py             # Publication-style Figure 1 and Figure 2 generators
 │   ├── simulation.py           # Realistic multi-subject MEG simulation
 │   └── cli.py                  # CLI entry point for demo

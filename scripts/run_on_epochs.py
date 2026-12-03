@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run the ICA-free CD-PSIICOS connectivity and rank-sweep pipeline on your own MEG/EEG epochs.
+"""Run the CD-PSIICOS connectivity and rank-sweep pipeline on your own MEG/EEG epochs.
 
 Supports any MNE-compatible epoched ``-epo.fif`` files (single subject, multi-subject, or
 multi-session), with either a user-supplied forward solution (``--fwd``) or an automatic
@@ -49,7 +49,7 @@ from desync_connect import (
 
 def parse_args() -> argparse.Namespace:
     p = argparse.ArgumentParser(
-        description="Run the ICA-free CD-PSIICOS pipeline on MNE -epo.fif files."
+        description="Run the CD-PSIICOS connectivity pipeline on MNE -epo.fif files."
     )
     p.add_argument(
         "--epochs",

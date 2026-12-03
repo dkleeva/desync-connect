@@ -1,4 +1,4 @@
-"""ICA-free CD-PSIICOS time-resolved connectivity and rank-sweep analysis pipeline.
+"""CD-PSIICOS time-resolved connectivity and rank-sweep analysis pipeline.
 
 Core forward reduction, cross-spectrum, CD-PSIICOS projection, MNE power mapping, and
 scanning are imported directly from the ``dkleeva/CD-PSIICOS`` repository via
@@ -58,7 +58,7 @@ class PipelineConfig:
     max_virtual_sensors: int | None = 65
     mne_lambda: float = 10.0
 
-    # CD-PSIICOS & ICA-free network selection
+    # CD-PSIICOS & network selection
     ref_rank: int = 300
     ranks: Sequence[int] = DEFAULT_RANKS
     top_n_distal: int = 30
@@ -429,7 +429,7 @@ def select_distal_network(
     config: PipelineConfig,
     custom_top_pairs: Sequence[int] | None = None,
 ) -> tuple[np.ndarray, tuple[float, float], np.ndarray]:
-    """Select the distal network without ICA (window-based top-N or custom pair indices)."""
+    """Select the distal network (window-based top-N or custom pair indices)."""
     C_all = np.stack([r.c_ref for r in recordings], axis=0)
     if config.selection_score_units == "sd":
         S_all = normalize_prestim_sd(C_all, baseline_mask)
@@ -656,7 +656,7 @@ def run_pipeline(
     cd_psiicos_dir: str | os.PathLike | None = None,
     verbose: bool = True,
 ) -> PipelineResult:
-    """Run the ICA-free CD-PSIICOS network and rank-sweep pipeline on arbitrary MNE ``Epochs``."""
+    """Run the CD-PSIICOS network and rank-sweep pipeline on arbitrary MNE ``Epochs``."""
     if len(epochs_list) == 0:
         raise ValueError("epochs_list must contain at least one mne.Epochs object.")
 
@@ -761,7 +761,7 @@ def run_pipeline(
         times_ref <= cfg.baseline_window[1] + 1e-9
     )
 
-    # Step 2: ICA-free distal network selection + local counterparts
+    # Step 2: Distal network selection + local counterparts
     top_pairs, window, wm = select_distal_network(
         recordings=recordings,
         times=times_ref,

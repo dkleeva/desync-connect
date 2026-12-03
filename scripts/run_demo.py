@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""End-to-end simulation demo of the ICA-free CD-PSIICOS pipeline.
+"""End-to-end simulation demo of the CD-PSIICOS connectivity pipeline.
 
 Generates realistic multi-subject sensor-space MEG epochs on ``fsaverage`` (ico2),
 runs the full CD-PSIICOS network and rank-sweep analysis using ``dkleeva/CD-PSIICOS``,

@@ -50,8 +50,8 @@ def plot_network_summary(
     """Generate Figure 1: distal network, local counterparts, and time courses.
 
     Panels:
-      - A) Distal network glass brains (axial, coronal, left/right sagittal)
-      - B) Local counterparts glass brains
+      - A) Distal network brain maps (axial, coronal, left/right sagittal)
+      - B) Local counterparts brain maps
       - C) Time courses (mean ± SEM across subjects): distal coupling,
            local counterparts coupling, and source power of network nodes
     """
@@ -168,7 +168,7 @@ def plot_rank_sweep(
       - B) Local pairs across projection ranks
       - C) Per-pair rank profiles (distal, leakage-resistant local, leakage-driven local)
            plus paired boxplot of per-recording slopes
-      - D) Local pairs on glass brains coloured by subpopulation (pink = resistant, blue = driven)
+      - D) Local pairs on brain maps coloured by subpopulation (pink = resistant, blue = driven)
       - E) Subpopulation time courses at the reference projection rank
     """
     t = result.times

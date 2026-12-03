@@ -19,7 +19,7 @@ def run_demo_cli(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(
         description=(
             "Simulate a multi-subject MEG dataset (bilateral ERD + distal coupling burst) "
-            "and run the ICA-free CD-PSIICOS connectivity and rank-sweep pipeline."
+            "and run the CD-PSIICOS connectivity and rank-sweep pipeline."
         )
     )
     parser.add_argument(
