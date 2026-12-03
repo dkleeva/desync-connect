@@ -1,0 +1,3 @@
+[submodule "external/CD-PSIICOS"]
+	path = external/CD-PSIICOS
+	url = https://github.com/dkleeva/CD-PSIICOS.git

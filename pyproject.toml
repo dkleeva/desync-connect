@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "desync-connect"
+version = "0.1.0"
+description = "CD-PSIICOS time-resolved source-space connectivity, rank-sweep leakage separation, and publication plots for MEG/EEG data."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+authors = [
+    { name = "Daria Kleeva", email = "dkleeva@gmail.com" },
+]
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.10",
+    "mne>=1.6",
+    "nilearn>=0.10",
+    "matplotlib>=3.7",
+]
+
+[project.scripts]
+desync-demo = "desync_connect.cli:run_demo_cli"
+
+[tool.setuptools.packages.find]
+where = ["src"]
